@@ -5,7 +5,7 @@ description: "Where Netdryrun is going: shipped releases, the current one, and l
 
 # Roadmap
 
-**Direction, not a commitment.** A version ships when its [release gate](how-its-built.md) is green, never on a date. Items can move, split or be dropped. Security fixes go first. Updated 2026-11-23.
+**Direction, not a commitment.** A version ships when its [release gate](how-its-built.md) is green, never on a date. Items can move, split or be dropped. Security fixes go first. Updated 2026-12-19.
 
 **Beta** means a driver is incomplete and may change, with no support commitment, and the network OS image stays under its vendor's licence: you bring your own where the vendor requires it. A beta driver has passed the gate on captured output from that OS, including the checks that must fail.
 
@@ -24,7 +24,7 @@ description: "Where Netdryrun is going: shipped releases, the current one, and l
 
 ## Next
 
-- **0.4.4: one router-state contract** shared by the drivers that already pass the gate, so a check means the same thing on every OS.
+- **0.4.4: one router-state contract** shared by the drivers that already pass the gate, so a check means the same thing on every OS, and a published list of which checks it can judge on which OS: outside the list a check refuses (exit `2`) instead of passing. It ships with no known false pass. Testing for it found 37 false passes in 0.4.3: 18 are fixed, 19 are still open ([where 0.4.4 stands](news/posts/progress-0.4.4.md), 2026-12-19). `link_down` and `node_isolated` checks move to 0.4.5.
 - **Limits still open after 0.4.3**, each listed with its workaround on the [trust page](trust.md) or in the [configuration reference](reference/config.md): the node's own exported prefix on SR Linux and Junos (RT-0048), a narrow attributable proof for a prefix-limit reset, a route that takes one advertisement interval per hop, the EOS `out-delay`, the NX-OS FIB state, the two FRR config-comparison limits, reading an empty AS path on SR Linux exactly in `record --attributes`, and `bgp_route` in an SR Linux EVPN ip-vrf without PE-CE BGP (not evaluated, never a pass). They are not assigned to a release yet; each fix comes with a reproducing test written first.
 
 ## Later (in this order, current plan)
